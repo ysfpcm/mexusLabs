@@ -27,11 +27,13 @@ const TiltCard = forwardRef<HTMLDivElement, TiltCardProps>(
 
     const x = useMotionValue(0);
     const y = useMotionValue(0);
+    const scale = useMotionValue(1);
 
     const xSpring = useSpring(x, { stiffness: 300, damping: 30 });
     const ySpring = useSpring(y, { stiffness: 300, damping: 30 });
+    const scaleSpring = useSpring(scale, { stiffness: 300, damping: 30 });
 
-    const transform = useMotionTemplate`perspective(1000px) rotateX(${xSpring}deg) rotateY(${ySpring}deg) scale(1.05)`;
+    const transform = useMotionTemplate`perspective(1000px) rotateX(${xSpring}deg) rotateY(${ySpring}deg) scale(${scaleSpring})`;
 
     const ROTATION_RANGE = 25; // Increased from 15 to 25 for more tilt
     const HALF_ROTATION_RANGE = ROTATION_RANGE / 2;
@@ -57,11 +59,13 @@ const TiltCard = forwardRef<HTMLDivElement, TiltCardProps>(
     const handleMouseLeave = () => {
       x.set(0);
       y.set(0);
+      scale.set(1);
     };
 
     return (
       <motion.div
         ref={combinedRef}
+        onMouseEnter={() => scale.set(1.05)}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         style={{
@@ -76,7 +80,6 @@ const TiltCard = forwardRef<HTMLDivElement, TiltCardProps>(
         initial={initial}
         animate={animate}
         transition={transition}
-        whileHover={{ scale: 1.05 }}
       >
         <div style={{ transform: "translateZ(50px)" }}>
           {children}
