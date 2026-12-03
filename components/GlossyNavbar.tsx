@@ -56,28 +56,28 @@ export default function GlossyNavbar() {
       }}
       animate={hidden ? 'hidden' : 'visible'}
       transition={{ duration: 0.35, ease: 'easeInOut' }}
-      className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-2"
+      className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 sm:px-8 py-2"
     >
       <div className="absolute inset-0 bg-gradient-to-b from-black via-black to-transparent opacity-20 backdrop-blur-sm"></div>
       <div className="relative z-10 flex items-center justify-between w-full max-w-[98%] mx-auto">
-        <BouncyButton href="/" className="text-3xl font-bold">
+        <BouncyButton href="/" className="text-lg sm:text-3xl font-bold">
           <div className="flex items-center">
             <span className="text-blue-400">mexus</span>
             <span className="text-white">Labs</span>
           </div>
         </BouncyButton>
 
-        <div className="flex items-center space-x-4">
+        <div className="flex items-center space-x-2 sm:space-x-4">
           <BouncyButton
             href="#projects"
-            className="text-white font-semibold hover:text-blue-200 transition-colors text-lg"
+            className="text-white font-semibold hover:text-blue-200 transition-colors text-sm sm:text-lg"
           >
             Projects
           </BouncyButton>
 
           <BouncyButton
             href="#contact"
-            className="px-4 py-2 text-blue-400 bg-white font-bold rounded-md hover:bg-blue-100 transition-colors text-lg"
+            className="px-2 sm:px-4 py-2 text-blue-400 bg-white font-bold rounded-md hover:bg-blue-100 transition-colors text-sm sm:text-lg"
           >
             Contact
           </BouncyButton>
