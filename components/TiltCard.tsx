@@ -1,9 +1,10 @@
-import React, { useCallback, useRef, forwardRef } from "react";
+import React, { useCallback, useEffect, useRef, forwardRef } from "react";
 import {
   motion,
   useMotionValue,
   useSpring,
   useMotionTemplate,
+  useReducedMotion,
   MotionProps,
 } from "framer-motion";
 
@@ -28,6 +29,15 @@ const TiltCard = forwardRef<HTMLDivElement, TiltCardProps>(
     const x = useMotionValue(0);
     const y = useMotionValue(0);
     const scale = useMotionValue(1);
+    const shouldReduceMotion = useReducedMotion();
+
+    useEffect(() => {
+      if (shouldReduceMotion) {
+        x.set(0);
+        y.set(0);
+        scale.set(1);
+      }
+    }, [shouldReduceMotion, x, y, scale]);
 
     const xSpring = useSpring(x, { stiffness: 300, damping: 30 });
     const ySpring = useSpring(y, { stiffness: 300, damping: 30 });
@@ -39,7 +49,7 @@ const TiltCard = forwardRef<HTMLDivElement, TiltCardProps>(
     const HALF_ROTATION_RANGE = ROTATION_RANGE / 2;
 
     const handleMouseMove = (e: React.MouseEvent) => {
-      if (!innerRef.current) return;
+      if (shouldReduceMotion || !innerRef.current) return;
 
       const rect = innerRef.current.getBoundingClientRect();
 
@@ -65,7 +75,9 @@ const TiltCard = forwardRef<HTMLDivElement, TiltCardProps>(
     return (
       <motion.div
         ref={combinedRef}
-        onMouseEnter={() => scale.set(1.05)}
+        onMouseEnter={() => {
+          if (!shouldReduceMotion) scale.set(1.05);
+        }}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         style={{
