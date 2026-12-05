@@ -7,8 +7,10 @@
   --background-dark-blue: 2, 12, 27;  /* Adjusted to match your header/footer colors more closely */
 }
 
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
