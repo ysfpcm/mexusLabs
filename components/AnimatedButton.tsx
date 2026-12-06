@@ -1,5 +1,5 @@
 // components/AnimatedButton.tsx
-import { stagger, useAnimate, animate, motion } from "framer-motion";
+import { stagger, useAnimate, animate, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Rowdies } from 'next/font/google';
 
@@ -18,8 +18,11 @@ interface AnimatedButtonProps {
 
 export default function AnimatedButton({ text, href }: AnimatedButtonProps) {
   const [scope, animateFn] = useAnimate();
+  const shouldReduceMotion = useReducedMotion();
 
   const onButtonClick = () => {
+    if (shouldReduceMotion) return;
+
     const sparkles = Array.from({ length: 20 });
     const sparklesAnimation: AnimationSequence = sparkles.map((_, index) => [
       `.sparkle-${index}`,
@@ -75,8 +78,8 @@ export default function AnimatedButton({ text, href }: AnimatedButtonProps) {
         href={href}
         onClick={onButtonClick}
         className={`${rowdies.className} bg-blue-500 hover:bg-blue-600 text-white font-bold py-4 px-8 rounded-full inline-flex items-center justify-center relative overflow-hidden shadow-lg`}
-        whileTap={{ scale: 0.95 }}
-        whileHover={{ scale: 1.05 }}
+        whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
+        whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
         transition={{ type: 'spring', stiffness: 400, damping: 17 }}
       >
         <span className="sr-only">{text}</span>
