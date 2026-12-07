@@ -8,6 +8,7 @@ import {
   useTransform,
   useInView,
   useMotionValue,
+  useReducedMotion,
 } from "framer-motion";
 import {
   ArrowRight,
@@ -155,13 +156,18 @@ export default function Home() {
 function ProjectBox({ project, index }: { project: Project; index: number }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
+  const shouldReduceMotion = useReducedMotion();
+  const [isMounted, setIsMounted] = useState(false);
+  useEffect(() => setIsMounted(true), []);
+  const reducedMotion = isMounted && shouldReduceMotion;
 
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 50 }}
-      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
+      className="motion-reduce:!opacity-100 motion-reduce:!transform-none"
+      initial={reducedMotion ? false : { opacity: 0, y: 50 }}
+      animate={reducedMotion || isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+      transition={reducedMotion ? { duration: 0 } : { duration: 0.5, delay: index * 0.1 }}
     >
       <TiltCard className="bg-gray-700 p-8 rounded-lg shadow-lg card min-h-[300px] flex flex-col">
         <div className="relative z-10 flex-grow">
